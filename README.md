@@ -12,7 +12,7 @@ A modern captive portal for **MikroTik hotspots** with **JuanFi coin vendos**: P
 - **E-wallet (GCash) voucher purchase** through a WiFree node
 - **Scrolling announcement bar** and **Messenger "Need help?" button**, both set in `setting.json`
 - **Optional Telegram alerts** for coin drops and user logins
-- **Older-device support**: ES5-only JavaScript with a polyfill, tested in captive-portal WebViews
+- **Older-device support**: ES5-only JavaScript, no build step, light mode for low-RAM phones; works in captive-portal WebViews
 - CHAP login (`md5.js`) and the RFC 8908 captive portal API (`api.json`)
 
 ## Install
@@ -37,7 +37,7 @@ A modern captive portal for **MikroTik hotspots** with **JuanFi coin vendos**: P
 | `multi_vendo_option` | `1` = match by hotspot address, `2` = match by interface/VLAN |
 | `enable_*` | Turn insert-coin, pause, member login, rates, GCash and Telegram on or off |
 | `gcash_node_ip` / `gcash_portal_key` | WiFree e-wallet node settings |
-| `telegram_*` | Bot token and chat IDs for alerts (stays on your router; never commit it) |
+| `telegram_*` | Bot token and chat IDs for alerts |
 
 ## Development
 
@@ -53,6 +53,8 @@ cp router.env.example router.env    # set ROUTER_SSH and ROUTER_DIR
 Add query parameters to the preview URL to test page states, e.g. `/login?error=invalid+password` or `/status?session-time-left=2m`. The preview only imitates the router's renderer, so always confirm on a real phone.
 
 `router.env`, `portal/setting.json` and `.raw/` (router backups) are git-ignored, so your router address, vendo IPs and tokens stay on your machine.
+
+> **Security note:** the portal reads `setting.json` in the browser *before* login, so anyone on your Wi-Fi can open `/setting.json` and see what's in it, including a Telegram bot token. Use a dedicated bot that only sends alerts, and don't reuse that token anywhere else.
 
 ## Credits
 

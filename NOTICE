@@ -9,8 +9,6 @@ announcement ticker, older-device support), but credit for the original
 template and the JuanFi vendo protocol belongs to the JuanFi project.
 
 Third-party code:
-- portal/js/polyfill.js: core-js (c) 2014-2023 Denis Pushkarev, MIT License
-  https://github.com/zloirock/core-js
 - portal/md5.js: MD5 in JavaScript, (c) 1999-2002 Paul Johnston (BSD License),
   as shipped in MikroTik's default hotspot folder. http://pajhome.org.uk/crypt/md5/
 
