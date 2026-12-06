@@ -1,0 +1,97 @@
+{
+  "setting": {
+    "announcement": "Welcome to My WiFi!",
+    "mac_as_voucher": false,
+    "login_option": 0,
+    "enable_pause": true,
+    "enable_insert_coin": true,
+    "enable_member": false,
+    "enable_wifi_rate": true,
+    "enable_iptv": false,
+    "enable_movie": false,
+    "enable_telegram_notif": true,
+    "telegram_bot_token": "PASTE MO DITO ANG TELEGRAM BOT TOKEN MO",
+    "telegram_chatid_coindrop": "PASTE MO DITO ANG TELEGRAM CHAT ID PARA SA COINDROP",
+    "telegram_chatid_userlogin": "PASTE MO DITO ANG TELEGRAM CHAT ID PARA SA USER LOGIN",
+    "enable_gcash": true,
+    "gcash_node_ip": "10.0.0.2",
+    "gcash_portal_key": "PASTE MO DITO ANG PORTAL KEY GALING KAY WIFREE",
+    "single_vendo_ip": "10.0.0.2",
+    "multi_vendo": false,
+    "multi_vendo_option": 2,
+    "multi_vendo_ip": [
+      {
+        "vendo_name": "JuanFi Vendo 1",
+        "vendo_ip": "10.0.1.2",
+        "hs_address": "10.0.1.1",
+        "interface": "vlan1",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 2",
+        "vendo_ip": "10.0.2.2",
+        "hs_address": "10.0.2.1",
+        "interface": "vlan2",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 3",
+        "vendo_ip": "10.0.3.2",
+        "hs_address": "10.0.3.1",
+        "interface": "vlan3",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 4",
+        "vendo_ip": "10.0.4.2",
+        "hs_address": "10.0.4.1",
+        "interface": "vlan4",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 5",
+        "vendo_ip": "10.0.5.2",
+        "hs_address": "10.0.5.1",
+        "interface": "vlan5",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 6",
+        "vendo_ip": "10.0.6.2",
+        "hs_address": "10.0.6.1",
+        "interface": "vlan6",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 7",
+        "vendo_ip": "10.0.7.2",
+        "hs_address": "10.0.7.1",
+        "interface": "vlan7",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 8",
+        "vendo_ip": "10.0.8.2",
+        "hs_address": "10.0.8.1",
+        "interface": "vlan8",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 9",
+        "vendo_ip": "10.0.9.2",
+        "hs_address": "10.0.9.1",
+        "interface": "vlan9",
+        "voucher_mode": false
+      },
+      {
+        "vendo_name": "JuanFi Vendo 10",
+        "vendo_ip": "10.0.10.2",
+        "hs_address": "10.0.10.1",
+        "interface": "vlan10",
+        "voucher_mode": false
+      }
+    ],
+    "brand_name": "My WiFi",
+    "messenger_page_id": ""
+  }
+}

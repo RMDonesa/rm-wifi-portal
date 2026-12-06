@@ -1,0 +1,9 @@
+# Your router address and real settings stay local
+router.env
+portal/setting.json
+portal/data/
+.raw/
+*.backup
+.duckversions/
+.DS_Store
+__pycache__/

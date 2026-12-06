@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>RM Wifi - Log in</title>
+    <script>
+        (function () {
+            var ua = navigator.userAgent || "", m, low = false;
+            if ((m = ua.match(/Android\s+([0-9]+(?:\.[0-9]+)?)/i)) && parseFloat(m[1]) < 8) low = true;
+            if ((m = ua.match(/OS\s+([0-9]+)_/i)) && /iPhone|iPad|iPod/i.test(ua) && parseInt(m[1], 10) < 11) low = true;
+            if (navigator.deviceMemory && navigator.deviceMemory <= 2) low = true;
+            if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) low = true;
+            if (low) document.documentElement.className += (document.documentElement.className ? " " : "") + "low-fx";
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css?v=20261205e">
+</head>
+
+<body ontouchstart="">
+    <script>
+        var hsAddress = "$(server-address)";
+        var vlanId = "$(interface-name)";
+        var userIp = "$(ip)";
+        var userMac = "$(mac)";
+        var potalError = "$(error)";
+        var isLogin = "$(logged-in)";
+    </script>
+    $(if chap-id)
+    <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+    </form>
+
+    <script src="/md5.js"></script>
+    <script>
+        function doLogin() {
+            var u = document.login.username.value.replace(/^\s+|\s+$/g, "");
+            document.login.username.value = u;
+            document.sendin.username.value = u;
+            if (loginOption === 0) {
+                document.sendin.password.value = hexMD5('$(chap-id)' + "" + '$(chap-challenge)');
+            } else {
+                document.sendin.password.value = hexMD5('$(chap-id)' + u + '$(chap-challenge)');
+            }
+            document.sendin.submit();
+            return false;
+        }
+        function doLoginMember() {
+            document.sendin.username.value = document.memlogin.memusername.value.replace(/^\s+|\s+$/g, "");
+            document.sendin.password.value = hexMD5('$(chap-id)' + document.memlogin.mempassword.value + '$(chap-challenge)');
+            document.sendin.submit();
+            return false;
+        }
+    </script>
+    $(else)
+    <script>
+        function doLogin() {
+            document.login.username.value = document.login.username.value.replace(/^\s+|\s+$/g, "");
+            document.login.submit();
+            return false;
+        }
+    </script>
+    $(endif)
+    <div id="toastContainer"></div>
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+                <div class="container">
+                    <div class="header">
+                        <div class="brand">
+                            <div class="brand-mark" aria-hidden="true"><i class="arc3"></i><i class="arc2"></i><i class="arc1"></i><i class="dot"></i></div>
+                            <div class="brand-text">
+                                <h1>RM <span>Wifi</span></h1>
+                                <div id="vendoName"></div>
+                            </div>
+                        </div>
+                        <div class="meta flex-between">
+                            <span class="chip">IP<b>$(ip)</b></span>
+                            <span class="chip">MAC<b>$(mac)</b></span>
+                        </div>
+                    </div>
+                    <div id="announcementBar" class="ticker" style="display:none" role="status" aria-live="polite">
+                        <span class="ticker-badge">NOTICE</span>
+                        <div class="ticker-track">
+                            <div class="ticker-rail" id="announcementRail"><span id="announcementText"></span></div>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="time-wrapper flex text-align-center highlight">
+                            <div>
+                                <p class="time" id="days">00</p>
+                                <p class="label">DAYS</p>
+                            </div>
+                            <div>
+                                <p class="separator semicolon">:</p>
+                                <p class="separator-hidden">|</p>
+                            </div>
+                            <div>
+                                <p class="time" id="hours">00</p>
+                                <p class="label">HOURS</p>
+                            </div>
+                            <div>
+                                <p class="separator semicolon">:</p>
+                                <p class="separator-hidden">|</p>
+                            </div>
+                            <div>
+                                <p class="time" id="minutes">00</p>
+                                <p class="label">MINUTES</p>
+                            </div>
+                            <div>
+                                <p class="separator semicolon">:</p>
+                                <p class="separator-hidden">|</p>
+                            </div>
+                            <div>
+                                <p class="time" id="seconds">00</p>
+                                <p class="label">SECONDS</p>
+                            </div>
+                        </div>
+                        $(if trial == "no")
+                        <button type="button" class="btn" onclick="openModal(0)" id="insert-coin-button" user-type="new">
+                            <span class="btn-slot" aria-hidden="true"><i class="btn-coin"></i></span>
+                            <strong>INSERT COIN</strong>
+                            <span class="btn-shine" aria-hidden="true"></span>
+                        </button>
+
+                        <button type="button" class="btn btn-green" onclick="doLogin()" id="resume-button" user-type="resume" style="display: none;">
+                            <span class="btn-play" aria-hidden="true"></span>
+                            <strong>RESUME</strong>
+                            <span class="btn-shine" aria-hidden="true"></span>
+                        </button>
+                        $(else)
+                        <button type="button" class="btn btn-green" onclick="openModal(7)">
+                            <span class="btn-play" aria-hidden="true"></span>
+                            <strong>FREE TRIAL</strong>
+                            <span class="btn-shine" aria-hidden="true"></span>
+                        </button>
+                        $(endif)
+                        <div class="bordered">
+                            <div class="ticket-title">HAVE A VOUCHER?</div>
+                            <div class="inputBox">
+                                <form name="login" class="flex-column" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
+                                    <input type="hidden" name="dst" value="$(link-orig)" />
+                                    <input type="hidden" name="popup" value="true" />
+                                    <input name="username" type="text" required autocomplete="off" autocapitalize="characters" />
+                                    <input name="password" type="hidden" />
+                                    <input type="submit" value="LOGIN" class="button" />
+                                    <span>Voucher</span>
+                                </form>
+                            </div>
+                            <div id="gcash-button-wrapper"></div>
+                        </div>
+                    </div>
+                    <div class="footer flex">
+                        <button type="button" id="memberButton" class="footer-button" onclick="openModal(1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>MEMBER</button>
+                        <button type="button" id="ratesButton" class="footer-button" onclick="openModal(2)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>RATES</button>
+                    </div>
+                    <div id="version"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-coin">
+        <div class="modal-content">
+            <div class="modal-head mb-20"><span>Please insert coin</span></div>
+            <div class="modal-body">
+                <div>
+                    <div class="progress-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="progress-bg" cx="50" cy="50" r="40"></circle>
+                            <circle id="progress-value" class="progress-value" cx="50" cy="50" r="40"
+                                stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                        </svg>
+                        <div class="progress-text" id="userTime">0h:0m</div>
+                    </div>
+                    <div class="insert-coin-details p-10 flex-between mb-10">
+                        <span>COINS</span>
+                        <span id="userCoin">0</span>
+                    </div>
+                    <div class="insert-coin-details p-10 flex-between">
+                        <span>VOUCHER</span>
+                        <span id="userCode">******</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal(0)" id="cancelInsertCoinButton">Cancel</button>
+                <button type="button" id="proceedInsertCoinButton" onclick="loginVoucher()" disabled>I'm done paying</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-member">
+        <div class="modal-content">
+            <div class="modal-head"><span>Member login</span></div>
+            <div class="modal-body">
+                <form name="memlogin" class="flex-column" action="$(link-login-only)" method="post" $(if chap-id)
+                    onSubmit="return doLoginMember()" $(endif)>
+                    <input type="hidden" name="dst" value="$(link-orig)" />
+                    <input type="hidden" name="popup" value="true" />
+                    <input name="memusername" type="text" placeholder="Username" required autocomplete="off" />
+                    <input name="mempassword" type="password" placeholder="Password" required />
+                    <input type="submit" value="LOGIN" class="button" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal(1)">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-rates">
+        <div class="modal-content">
+            <div class="modal-head"><span>WiFi Rates</span></div>
+            <div class="modal-body">
+                <table id="rate-list">
+                    <thead>
+                        <tr>
+                            <th>Amount</th>
+                            <th>Time</th>
+                            <th>Validity</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal(2)">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-vendo">
+        <div class="modal-content">
+            <div class="modal-head"><span>Select vendo</span></div>
+            <div class="modal-body" id="vendo-list"></div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal(5)">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-notify">
+        <div class="modal-content" style="width: 90%;">
+            <div class="modal-body-notification p-10">
+                <h2 id="notificationMessage"></h2>
+            </div>
+        </div>
+    </div>
+
+    $(if trial != "no")
+    <div class="modal" id="modal-trial">
+        <div class="modal-content">
+            <div class="modal-body text-align-center">
+                <div id="trial-image-wrapper" class="mb-20">
+                    <img id="trial-ads-img" data-src="img/ads.png" alt="">
+                </div>
+                <p>Free trial user (login in <span id="trial-timer">10</span>s)</p>
+                <a id="trial-link" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"></a>
+            </div>
+        </div>
+    </div>
+    $(endif)
+
+    <a id="helpBtn" class="help-fab" href="#" style="display:none" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.4 3.7 7.1V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>
+        <i class="help-dot"></i>Need help?
+    </a>
+
+    <script src="js/insertcoin.js?v=20261206a"></script>
+    <script>
+        (function () {
+            if (potalError === "invalid username or password") return;
+            var isPaused = lsGet("isPause");
+            fetchUserMacData(function (ok, text) {
+                if (!ok) return;
+                var savedVoucher = trimStr((text || "").split("#")[0]);
+                if (!savedVoucher) return;
+                if (isPaused === null) {
+                    showNotification("Syncing mac address");
+                    if (document.login) document.login.username.value = savedVoucher;
+                    setTimeout(function () {
+                        doLogin();
+                    }, 3000);
+                } else {
+                    sessionTimeConvert(lsGet("remainingTime"));
+                    if (document.login) document.login.username.value = savedVoucher;
+                    var resumeBtn = document.getElementById("resume-button");
+                    var insertBtn = document.getElementById("insert-coin-button");
+                    if (resumeBtn) resumeBtn.style.display = "flex";
+                    if (insertBtn) insertBtn.style.display = "none";
+                }
+            });
+        })();
+    </script>
+    <script src="js/remember.js?v=20261205c"></script>
+</body>
+
+</html>

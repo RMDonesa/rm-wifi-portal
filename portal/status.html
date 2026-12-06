@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <meta name="theme-color" content="#0b0d10" />
+    <title>RM Wifi - Status</title>
+    <script>
+        (function () {
+            var ua = navigator.userAgent || "", m, low = false;
+            if ((m = ua.match(/Android\s+([0-9]+(?:\.[0-9]+)?)/i)) && parseFloat(m[1]) < 8) low = true;
+            if ((m = ua.match(/OS\s+([0-9]+)_/i)) && /iPhone|iPad|iPod/i.test(ua) && parseInt(m[1], 10) < 11) low = true;
+            if (navigator.deviceMemory && navigator.deviceMemory <= 2) low = true;
+            if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) low = true;
+            if (low) document.documentElement.className += (document.documentElement.className ? " " : "") + "low-fx";
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css?v=20261205e">
+    <script>
+        var hsAddress = "$(server-address)";
+        var vlanId = "$(interface-name)";
+        var userIp = "$(ip)";
+        var userMac = "$(mac)";
+        var potalError = "$(error)";
+        var sessionTimeLeftSecs = parseInt("$(session-time-left-secs)", 10) || 0;
+        var toSyncVoucher = "$(username)";
+        var statusRefresh = "$(refresh-timeout-secs)";
+        var isLogin = "$(logged-in)";
+
+        $(if advert-pending == 'yes')
+        var popup = '';
+        function focusAdvert() {
+            if (window.focus && popup) popup.focus();
+        }
+        function openAdvert() {
+            popup = open('$(link-advert)', 'hotspot_advert', '');
+            setTimeout(focusAdvert, 1000);
+        }
+        $(endif)
+        function openLogout() {
+            if (window.name != 'hotspot_status') return true;
+            open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+
+<body ontouchstart="" $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)>
+    <div id="toastContainer"></div>
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+                <div class="container">
+                    <div class="header">
+                        <div class="brand">
+                            <div class="brand-mark" aria-hidden="true"><i class="arc3"></i><i class="arc2"></i><i class="arc1"></i><i class="dot"></i></div>
+                            <div class="brand-text">
+                                <h1>RM <span>Wifi</span></h1>
+                                <div id="vendoName"></div>
+                            </div>
+                        </div>
+                        <div class="meta flex-between">
+                            <span class="chip">IP<b>$(ip)</b></span>
+                            <span class="chip">MAC<b>$(mac)</b></span>
+                        </div>
+                    </div>
+                    <div id="announcementBar" class="ticker" style="display:none" role="status" aria-live="polite">
+                        <span class="ticker-badge">NOTICE</span>
+                        <div class="ticker-track">
+                            <div class="ticker-rail" id="announcementRail"><span id="announcementText"></span></div>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <div class="live-row"><span class="live"><i class="live-dot"></i>CONNECTED</span></div>
+                        $(if session-time-left)
+                        <div class="time-wrapper flex text-align-center highlight">
+                            <div>
+                                <p class="time" id="days">00</p>
+                                <p class="label">DAYS</p>
+                            </div>
+                            <div>
+                                <p class="separator semicolon">:</p>
+                                <p class="separator-hidden">|</p>
+                            </div>
+                            <div>
+                                <p class="time" id="hours">00</p>
+                                <p class="label">HOURS</p>
+                            </div>
+                            <div>
+                                <p class="separator semicolon">:</p>
+                                <p class="separator-hidden">|</p>
+                            </div>
+                            <div>
+                                <p class="time" id="minutes">00</p>
+                                <p class="label">MINUTES</p>
+                            </div>
+                            <div>
+                                <p class="separator semicolon">:</p>
+                                <p class="separator-hidden">|</p>
+                            </div>
+                            <div>
+                                <p class="time" id="seconds">00</p>
+                                <p class="label">SECONDS</p>
+                            </div>
+                        </div>
+                        $(if login-by == 'trial')
+                        <div class="trial-badge">FREE TRIAL</div>
+                        $(endif)
+                        $(if login-by != 'trial')
+                        <div class="flex-between bordered-thin">
+                            <span style="width: 100%;" id="exp">EXP: <span id="expiry"></span></span>
+                            <button type="button" id="pauseButton" style="width: 45%;" onclick="pause()">PAUSE</button>
+                        </div>
+
+                        <button type="button" class="btn" id="insert-coin-button" user-type="extend" onclick="openModal(0)">
+                            <span class="btn-slot" aria-hidden="true"><i class="btn-coin"></i></span>
+                            <strong>EXTEND</strong>
+                            <span class="btn-shine" aria-hidden="true"></span>
+                        </button>
+
+                        <div class="bordered">
+                            <div class="ticket-title">ADD A VOUCHER</div>
+                            <div class="inputBox mb-10">
+                                <input type="text" id="convertVoucherInput" required autocomplete="off" autocapitalize="characters">
+                                <span>Voucher</span>
+                            </div>
+                            <div class="mb-10">
+                                <button type="button" onclick="initConvertVoucher()">EXTEND VOUCHER</button>
+                            </div>
+                            <div id="gcash-button-wrapper"></div>
+                        </div>
+                        $(endif)
+                        $(else)
+                        <div class="bordered-thin member-card">
+                            <h1>$(username)</h1>
+                            <h2>MEMBER &middot; UNLIMITED</h2>
+                        </div>
+                        <div class="mt-10">
+                            <button type="button" onclick="logout()">LOGOUT</button>
+                        </div>
+                        $(endif)
+                    </div>
+                    <div class="footer flex">
+                        <button type="button" id="ratesButton" class="footer-button" onclick="openModal(2)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>RATES</button>
+                    </div>
+                    <div id="version"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-coin">
+        <div class="modal-content">
+            <div class="modal-head mb-20"><span>Please insert coin</span></div>
+            <div class="modal-body">
+                <div>
+                    <div class="progress-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="progress-bg" cx="50" cy="50" r="40"></circle>
+                            <circle id="progress-value" class="progress-value" cx="50" cy="50" r="40"
+                                stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                        </svg>
+                        <div class="progress-text" id="userTime">0h:0m</div>
+                    </div>
+                    <div class="insert-coin-details p-10 flex-between mb-10">
+                        <span>COINS</span>
+                        <span id="userCoin">0</span>
+                    </div>
+                    <div class="insert-coin-details p-10 flex-between">
+                        <span>VOUCHER</span>
+                        <span id="userCode">******</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal(0)" id="cancelInsertCoinButton">Cancel</button>
+                <button type="button" id="proceedInsertCoinButton" onclick="loginVoucher()" disabled>I'm done paying</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-rates">
+        <div class="modal-content">
+            <div class="modal-head"><span>WiFi Rates</span></div>
+            <div class="modal-body">
+                <table id="rate-list">
+                    <thead>
+                        <tr>
+                            <th>Amount</th>
+                            <th>Time</th>
+                            <th>Validity</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal(2)">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-vendo">
+        <div class="modal-content">
+            <div class="modal-head"><span>Select vendo</span></div>
+            <div class="modal-body" id="vendo-list"></div>
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal(5)">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-notify">
+        <div class="modal-content" style="width: 90%;">
+            <div class="modal-body-notification p-10">
+                <h2 id="notificationMessage"></h2>
+            </div>
+        </div>
+    </div>
+
+    <a id="helpBtn" class="help-fab" href="#" style="display:none" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.4 3.7 7.1V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>
+        <i class="help-dot"></i>Need help?
+    </a>
+
+    <script src="js/insertcoin.js?v=20261206a"></script>
+    <script>
+        (function () {
+            lsRemove("isPause");
+
+            fetchUserMacData(function (ok, text) {
+                var expiryEl = document.getElementById("expiry");
+                if (!expiryEl) return;
+                var expiryText = ok ? trimStr((text || "").split("#")[1] || "") : "";
+                expiryEl.innerText = expiryText || "N/A";
+            });
+        })();
+    </script>
+    $(if session-time-left)
+    <script>
+        (function () {
+            var endAt = (+new Date()) + sessionTimeLeftSecs * 1000;
+            var sessionTimer = null;
+
+            function tick() {
+                var left = Math.ceil((endAt - (+new Date())) / 1000);
+                if (left > 0) {
+                    sessionTimeLeftSecs = left;
+                    sessionTimeConvert(left);
+                } else {
+                    sessionTimeLeftSecs = 0;
+                    sessionTimeConvert(0);
+                    if (sessionTimer !== null) {
+                        clearInterval(sessionTimer);
+                        sessionTimer = null;
+                    }
+                    showNotification("Thank You!<br><br>voucher " + toSyncVoucher + " time's up");
+                    setTimeout(function () {
+                        location.reload();
+                    }, 3000);
+                }
+            }
+
+            sessionTimeConvert(sessionTimeLeftSecs);
+            sessionTimer = setInterval(tick, 1000);
+
+            var refreshSecs = parseInt(statusRefresh, 10) || 0;
+            if (refreshSecs > 0) {
+                setInterval(function () {
+                    if (!isInsertingCoin && !isSubmittingVoucher) {
+                        location.reload();
+                    }
+                }, refreshSecs * 1000);
+            }
+        })();
+    </script>
+    $(endif)
+    <script src="js/remember.js?v=20261205c"></script>
+</body>
+
+</html>
