@@ -65,3 +65,7 @@ Based on the captive portal template of [JuanFi](https://github.com/ivanalayan15
 [MIT](LICENSE) © 2026 Rey Maurice Donesa · [rmdonesa.com](https://rmdonesa.com/automation/)
 
 Need a PisoWiFi or MikroTik setup in General Santos / SOCCSKSARGEN? Message [RM Digital GSC](https://www.facebook.com/RMDigitalGSC/).
+
+---
+
+Maintained by Rey Maurice Donesa: Systems, Network, IoT & Solar Automation in General Santos City (https://rmdonesa.com/services/mikrotik-network/).
